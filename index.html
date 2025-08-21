@@ -1,8 +1,10 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Today's Class and Schedule</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -12,8 +14,8 @@
         
         body, html {
             height: 100%;
-            font-family: Arial, sans-serif;
-            background: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
             color: #333;
             overflow: hidden;
         }
@@ -24,12 +26,12 @@
             left: 0;
             right: 0;
             height: 60px;
-            background: white;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
             display: flex;
             align-items: center;
             padding: 0 20px;
             z-index: 1300;
-            border-bottom: 1px solid #ccc;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
 
         .back {
@@ -37,17 +39,24 @@
             align-items: center;
             font-weight: bold;
             font-size: 18px;
-            color: black;
+            color: white;
             text-decoration: none;
         }
         
         .back-arrow {
             font-size: 32px;
             margin-right: 8px;
-            color: black;
+            color: white;
             font-weight: bold;
             position: relative;
             top: -2px;
+        }
+
+        .logo {
+            margin-left: auto;
+            font-weight: bold;
+            font-size: 20px;
+            color: white;
         }
 
         .content {
@@ -66,50 +75,71 @@
             font-size: 28px;
             font-weight: bold;
             color: #2c3e50;
+            padding-top: 10px;
+        }
+
+        .date-display {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #7f8c8d;
+            font-size: 16px;
         }
 
         .today-box {
-            max-width: 960px;
-            margin: 0 auto 20px auto;
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
             background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .today-box h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+        }
+
+        .today-box h2 i {
+            margin-right: 10px;
+            color: #6a11cb;
         }
 
         .schedule-container {
             display: flex;
             overflow-x: auto;
-            gap: 15px;
+            gap: 20px;
             scroll-behavior: smooth;
-            padding-bottom: 10px;
+            padding: 10px 5px 20px 5px;
         }
 
         .card {
             flex: 0 0 auto;
-            width: 220px;
+            width: 280px;
             background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
             cursor: pointer;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            transition: transform 0.2s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             text-decoration: none;
             color: inherit;
         }
         
         .card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
         }
         
         .card.video img {
             width: 100%;
-            height: 140px;
-            object-fit: contain;
-            border-bottom: 1px solid #ddd;
+            height: 160px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
         }
 
         .status-time {
@@ -117,13 +147,13 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .tag {
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 10px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
             font-weight: bold;
             text-transform: uppercase;
             color: white;
@@ -131,16 +161,16 @@
         }
         
         .tag.live {
-            background: #ff4444;
+            background: linear-gradient(to right, #ff4444, #ff6b6b);
             animation: pulse 2s infinite;
         }
         
         .tag.upcoming {
-            background: #2196F3;
+            background: linear-gradient(to right, #2196F3, #21CBF3);
         }
         
         .tag.ended {
-            background: #666;
+            background: linear-gradient(to right, #666, #999);
         }
 
         @keyframes pulse {
@@ -152,45 +182,20 @@
         .time {
             display: flex;
             align-items: center;
-            gap: 4px;
-            color: black;
-            font-size: 12px;
-            font-weight: bold;
+            gap: 6px;
+            color: #7f8c8d;
+            font-size: 13px;
+            font-weight: 600;
             flex-shrink: 0;
         }
 
-        .clock {
-            width: 12px;
-            height: 12px;
-            border: 2px solid black;
-            border-radius: 50%;
-            position: relative;
-        }
-        
-        .clock::before {
-            content: '';
-            position: absolute;
-            top: 1px;
-            left: 50%;
-            width: 1px;
-            height: 3px;
-            background: black;
-            transform: translateX(-50%);
-        }
-        
-        .clock::after {
-            content: '';
-            position: absolute;
-            top: 2px;
-            left: 50%;
-            width: 1px;
-            height: 2px;
-            background: black;
-            transform: translateX(-50%);
+        .clock-icon {
+            color: #6a11cb;
+            font-size: 14px;
         }
 
         .card-content {
-            padding: 8px 15px;
+            padding: 15px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
@@ -200,30 +205,39 @@
         .card.video .subject {
             font-size: 18px;
             font-weight: 700;
-            color: black;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .card.video .topic {
+            font-size: 14px;
+            color: #7f8c8d;
+            line-height: 1.4;
+        }
+        
+        .card.note {
+            border-left: 5px solid #6a11cb;
         }
         
         .card.note .topic {
             font-weight: bold;
-            font-size: 16px;
-            margin-bottom: 6px;
-            color: black;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #2c3e50;
         }
         
         .card.note .subject {
             font-size: 14px;
-            color: black;
-            font-weight: bold;
-            margin-top: 6px;
+            color: #7f8c8d;
+            font-weight: 600;
         }
         
         .card.note .card-content {
-            padding-top: 20px;
-            padding-bottom: 20px;
+            padding: 20px;
         }
 
         .subject-list {
-            max-width: 600px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 0;
             list-style: none;
@@ -234,23 +248,31 @@
         
         .subject-list li {
             background: white;
-            padding: 15px 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 18px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
             font-size: 18px;
             font-weight: 600;
-            transition: box-shadow 0.3s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         
         .subject-list li:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transform: translateX(5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
         }
         
         .subject-list li a {
             text-decoration: none;
-            color: black;
+            color: #2c3e50;
             font-weight: bold;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .subject-list li a i {
+            color: #6a11cb;
+            font-size: 20px;
         }
 
         .popup {
@@ -268,28 +290,58 @@
             opacity: 0;
             transition: opacity 0.3s ease;
             text-align: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
         }
         
         .popup.show {
             opacity: 1;
         }
-        
-        .schedule-title {
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            color: #2c3e50;
-            display: flex;
-            align-items: center;
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
         }
         
-        .schedule-title::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #ddd;
-            margin-left: 10px;
+        .empty-state i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        .empty-state p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .card {
+                width: 250px;
+            }
+            
+            .subject-list li {
+                padding: 15px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 24px;
+            }
+            
+            .today-box {
+                padding: 15px;
+            }
+            
+            .card {
+                width: 220px;
+            }
+            
+            .subject-list li {
+                font-size: 16px;
+                padding: 12px 15px;
+            }
         }
     </style>
 </head>
@@ -300,108 +352,90 @@
         <span class="back-arrow">‹</span>
         <span>Back To Batches</span>
     </a>
+    <div class="logo">EduSchedule+</div>
 </div>
 
 <div class="content">
-    <h1>Today's Class</h1>
+    <h1>Today's Class Schedule</h1>
+    <div class="date-display" id="current-date">Monday, June 10, 2023</div>
 
     <div class="today-box">
-        <div class="schedule-title">Morning Classes</div>
+        <h2><i class="fas fa-video"></i> Live & Upcoming Classes</h2>
         <div class="schedule-container">
-            <!-- Live Physics Class -->
-            <a class="card video" onclick="handleVideo('live', 'https://example.com/live/physics', '10:00 AM - 11:00 AM')">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMTQwIiBmaWxsPSIjZjJmMmYyIj48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE0MCIgZmlsbD0iIzMzOCI+PC9yZWN0Pjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE4cHgiIGZpbGw9IiNmZmYiPlBoeXNpY3MgTGl2ZSBDbGFzczwvdGV4dD48L3N2Zz4=" alt="Physics Live Class">
+            <div class="card video" onclick="handleVideo('live', 'https://example.com/live/physics', '10:00 AM')">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Physics Class">
                 <div class="card-content">
                     <div class="status-time">
                         <span class="tag live">Live</span>
-                        <span class="time">
-                            <span class="clock"></span>
-                            10:00 AM
-                        </span>
+                        <span class="time"><i class="fas fa-clock clock-icon"></i> 10:00 - 11:00 AM</span>
                     </div>
-                    <div class="subject">Physics: Modern Physics</div>
+                    <div class="subject">Physics</div>
+                    <div class="topic">Quantum Mechanics: Wave-Particle Duality</div>
                 </div>
-            </a>
+            </div>
             
-            <!-- Upcoming Maths Class -->
-            <a class="card video" onclick="handleVideo('upcoming', 'https://example.com/upcoming/maths', '11:30 AM - 12:30 PM')">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMTQwIiBmaWxsPSIjZjJmMmYyIj48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE0MCIgZmlsbD0iIzIxOTZGMyI+PC9yZWN0Pjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE4cHgiIGZpbGw9IiNmZmYiPk1hdGhzIFVwY29taW5nPC90ZXh0Pjwvc3ZnPg==" alt="Maths Upcoming Class">
+            <div class="card video" onclick="handleVideo('upcoming', 'https://example.com/upcoming/maths', '11:30 AM')">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Maths Class">
                 <div class="card-content">
                     <div class="status-time">
                         <span class="tag upcoming">Upcoming</span>
-                        <span class="time">
-                            <span class="clock"></span>
-                            11:30 AM
-                        </span>
+                        <span class="time"><i class="fas fa-clock clock-icon"></i> 11:30 AM - 12:30 PM</span>
                     </div>
-                    <div class="subject">Maths: Calculus</div>
+                    <div class="subject">Mathematics</div>
+                    <div class="topic">Calculus: Integration Techniques</div>
                 </div>
-            </a>
+            </div>
             
-            <!-- Ended Chemistry Class -->
-            <a class="card video" onclick="handleVideo('ended', 'https://example.com/ended/chemistry', '9:00 AM - 10:00 AM')">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMTQwIiBmaWxsPSIjZjJmMmYyIj48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE0MCIgZmlsbD0iIzY2NiI+PC9yZWN0Pjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE4cHgiIGZpbGw9IiNmZmYiPkNoZW1pc3RyeSBFbmRlZDwvdGV4dD48L3N2Zz4=" alt="Chemistry Ended Class">
+            <div class="card video" onclick="handleVideo('ended', 'https://example.com/recorded/chemistry', '9:00 AM')">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Chemistry Class">
                 <div class="card-content">
                     <div class="status-time">
-                        <span class="tag ended">Ended</span>
-                        <span class="time">
-                            <span class="clock"></span>
-                            9:00 AM
-                        </span>
+                        <span class="tag ended">Completed</span>
+                        <span class="time"><i class="fas fa-clock clock-icon"></i> 9:00 - 10:00 AM</span>
                     </div>
-                    <div class="subject">Chemistry: Organic Reactions</div>
+                    <div class="subject">Chemistry</div>
+                    <div class="topic">Organic Compounds: Hydrocarbons</div>
                 </div>
-            </a>
+            </div>
+            
+            <div class="card note" onclick="window.open('/content/note123', '_blank')">
+                <div class="card-content">
+                    <div class="topic">Study Notes Available</div>
+                    <div class="subject">Physical Chemistry - Thermodynamics</div>
+                    <div class="time" style="justify-content: flex-end; margin-top: 10px;">
+                        <i class="fas fa-file-pdf" style="color: #e74c3c;"></i> PDF Notes
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="today-box">
-        <div class="schedule-title">Study Materials</div>
-        <div class="schedule-container">
-            <!-- Physics Notes -->
-            <a class="card note" href="/content/notes/physics123" target="_blank">
-                <div class="card-content">
-                    <div class="topic">Newton's Laws of Motion</div>
-                    <div class="subject">Physics Notes</div>
-                </div>
-            </a>
-            
-            <!-- Maths Notes -->
-            <a class="card note" href="/content/notes/maths456" target="_blank">
-                <div class="card-content">
-                    <div class="topic">Integration Formulas</div>
-                    <div class="subject">Maths Notes</div>
-                </div>
-            </a>
-            
-            <!-- Chemistry Notes -->
-            <a class="card note" href="/content/notes/chemistry789" target="_blank">
-                <div class="card-content">
-                    <div class="topic">Periodic Table Trends</div>
-                    <div class="subject">Chemistry Notes</div>
-                </div>
-            </a>
-        </div>
+        <h2><i class="fas fa-book"></i> Subject Materials</h2>
+        <ul class="subject-list">
+            <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxa7RBgzqqTTJsYOPUnkFiI0SvAx20wd4ahpevy6aB0q6h1YTf76epIoMWLfhaWFQth">Physics <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxaWeBXohTBmnUewzdCLyVwOvXl0yAXlsQu_w6EufMiA9iAn82t0JOyfri5ww867mah">Maths <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxa-eCGu7coPyJcA6nN9mtKIAP1S2JnTtFY6V8SAgzgsbTrxIPuAeor3cYs53fm1lQN">Physical Chemistry <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxafW6Mf8zFZS9pcYsEkaS1JRVhJSLZsXCUFpGaSbpuTu9aEA_enzvyq-PimmAuQVtK">Inorganic Chemistry <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxaHuMY__KNMROSe1AFPUnE0i0UgshoLneo1hw3K8Euw3LVvve3K4tRrrMPl_lud8Ld">Organic Chemistry <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxauVDYkBSSZvhz1m1eYULKoR78JvuoyCKelRcjxJsZqnDhxact9vax0tDPTbvuqTwN">Notices <i class="fas fa-chevron-right"></i></a></li>
+        </ul>
     </div>
-
-    <ul class="subject-list">
-        <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxa7RBgzqqTTJsYOPUnkFiI0SvAx20wd4ahpevy6aB0q6h1YTf76epIoMWLfhaWFQth">Physics</a></li>
-        <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxaWeBXohTBmnUewzdCLyVwOvXl0yAXlsQu_w6EufMiA9iAn82t0JOyfri5ww867mah">Maths</a></li>
-        <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxa-eCGu7coPyJcA6nN9mtKIAP1S2JnTtFY6V8SAgzgsbTrxIPuAeor3cYs53fm1lQN">Physical Chemistry</a></li>
-        <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxafW6Mf8zFZS9pcYsEkaS1JRVhJSLZsXCUFpGaSbpuTu9aEA_enzvyq-PimmAuQVtK">Inorganic Chemistry</a></li>
-        <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxaHuMY__KNMROSe1AFPUnE0i0UgshoLneo1hw3K8Euw3LVvve3K4tRrrMPl_lud8Ld">Organic Chemistry</a></li>
-        <li><a href="/content/dmkcaUobmMhTmAfsWf_Fi9w9B3oekDxB17yOV0ycvodcXFXcmn-jSbnyeMyUvVxauVDYkBSSZvhz1m1eYULKoR78JvuoyCKelRcjxJsZqnDhxact9vax0tDPTbvuqTwN">Notices</a></li>
-    </ul>
 </div>
 
 <div class="popup" id="popup"></div>
 
 <script type="text/javascript">
+    // Set current date
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', options);
+    
     function handleVideo(tag, url, time) {
         if (tag && tag.toLowerCase() === 'upcoming') {
             showMsg(`Class hasn't started yet. It will begin at ${time || 'scheduled time'}.`);
         } else if (tag && tag.toLowerCase() === 'ended') {
-            showMsg(`This class has ended. Recording will be available shortly.`);
+            showMsg('This class has ended. Recording will be available shortly.');
         } else {
             window.open(url, '_blank');
         }
